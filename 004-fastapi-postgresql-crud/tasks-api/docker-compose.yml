@@ -1,0 +1,21 @@
+# Runs PostgreSQL in Docker. Start: docker compose up -d   Stop: docker compose down
+services:
+  db:
+    image: postgres:17
+    container_name: tasks-postgres
+    environment:
+      POSTGRES_USER: tasks_user
+      POSTGRES_PASSWORD: tasks_password
+      POSTGRES_DB: tasks_db
+    ports:
+      - "5432:5432"            # <your machine>:<container>
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data when the container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tasks_user -d tasks_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

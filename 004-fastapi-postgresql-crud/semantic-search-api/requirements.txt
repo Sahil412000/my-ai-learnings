@@ -1,0 +1,13 @@
+# Web API (same as tasks-api)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.0
+
+# Database (same as tasks-api)
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+python-dotenv>=1.0
+
+# New for this milestone
+openai>=1.80.0      # SDK to call the embeddings endpoint (via OpenRouter)
+pgvector>=0.3       # Vector column type + distance functions for SQLAlchemy
